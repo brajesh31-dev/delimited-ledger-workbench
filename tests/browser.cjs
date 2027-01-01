@@ -63,6 +63,11 @@ async function journey(browser,url,width,motion){
   assert.equal(await l("rows").locator("tr").count(),100);await fit();
   await l("reset").click();await eq("receipt","4 records / 12 fields / 3 max columns");
   await page.goto(url+"work.html");await page.locator('a[href="bench.html?sample=multiline"]').click();
+  await page.waitForURL(url+"bench.html?sample=multiline");
+  await page.waitForFunction(()=>document.getElementById("receipt")?.textContent===
+    "3 records / 6 fields / 2 max columns");
+  await row(1).first().waitFor({state:"attached"});
+  await eq("receipt","3 records / 6 fields / 2 max columns");
   assert.deepEqual(await row(1).allTextContents(),["A","first\nsecond"]);
   assert.equal((await page.goto(url+"missing")).status(),404);await fit();
   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);await ctx.close();

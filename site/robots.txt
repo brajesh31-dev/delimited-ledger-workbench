@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brajesh31-dev.github.io/delimited-ledger-workbench/sitemap.xml
